@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f34">
+  <title>Aarogya Mitra</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip" data-copy="skip"></a>
+  <div class="layout">
+    <aside class="rail">
+      <a class="brand" href="#today">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>Aarogya Mitra<small lang="mr">आरोग्यमित्र</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#today"><span aria-hidden="true">◈</span><span data-copy="today"></span></a>
+        <a href="#journal"><span aria-hidden="true">▤</span><span data-copy="journal"></span></a>
+        <a href="#products"><span aria-hidden="true">▣</span><span data-copy="products"></span></a>
+        <a href="#progress"><span aria-hidden="true">▥</span><span data-copy="progress"></span></a>
+        <a href="#privacy"><span aria-hidden="true">⚙</span><span data-copy="privacy"></span></a>
+      </nav>
+      <p class="rail-note"><span aria-hidden="true"></span><span data-copy="local"></span></p>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="topbar">
+        <time id="today-date"></time>
+        <button id="language" class="button quiet" type="button"></button>
+      </header>
+      <section id="today" class="view" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="home-title" data-copy="tagline"></h1>
+            <p data-copy="intro"></p>
+            <div class="actions"><a href="#journal" class="button primary" data-copy="checkIn"></a><button type="button" class="button hero-alt" id="edit-goal" data-copy="setGoal"></button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="horizon"></div><div class="sun"></div><span class="star one">✦</span><span class="star two">✦</span><span class="star three">✧</span></div>
+        </div>
+        <div class="section-cap"><h2 data-copy="overview"></h2><a href="#progress" data-copy="seeProgress"></a></div>
+        <div class="metrics">
+          <article><span class="tile-icon mint" aria-hidden="true">◈</span><h3 data-copy="goal"></h3><p id="goal-value"></p></article>
+          <article><span class="tile-icon peach" aria-hidden="true">▤</span><h3 data-copy="entries"></h3><p id="entry-count"></p></article>
+          <article><span class="tile-icon yellow" aria-hidden="true">▣</span><h3 data-copy="tracked"></h3><p id="product-count"></p></article>
+        </div>
+        <article class="card insight">
+          <div><h2 data-copy="insights"></h2><p data-copy="insightStatus"></p></div>
+          <span class="powered">Powered by</span>
+        </article>
+      </section>
+      <section id="journal" class="view subview" aria-labelledby="journal-title" hidden>
+        <h1 id="journal-title" data-copy="journal"></h1>
+        <p class="lede" data-copy="journalIntro"></p>
+        <form class="card form" id="journal-form">
+          <div class="form-grid">
+            <label><span data-copy="date"></span><input required type="date" name="date"></label>
+            <label><span data-copy="energy"></span><select name="energy" required>
+              <option value="" data-copy="chooseEnergy"></option>
+              <option value="1" data-copy="energy1"></option><option value="2" data-copy="energy2"></option>
+              <option value="3" data-copy="energy3"></option><option value="4" data-copy="energy4"></option><option value="5" data-copy="energy5"></option>
+            </select></label>
+          </div>
+          <label><span data-copy="note"></span><textarea name="note" rows="4" maxlength="800"></textarea></label>
+          <div class="actions"><button class="button solid" data-copy="saveEntry"></button><button id="cancel-entry" type="button" class="button quiet" data-copy="cancel" hidden></button></div>
+        </form>
+        <div class="section-cap"><h2 data-copy="history"></h2></div>
+        <ul class="records" id="entry-list"></ul>
+      </section>
+      <section id="products" class="view subview" aria-labelledby="products-title" hidden>
+        <h1 id="products-title" data-copy="products"></h1>
+        <p class="lede" data-copy="productsIntro"></p>
+        <form class="card form" id="product-form">
+          <div class="form-grid">
+            <label><span data-copy="productName"></span><input name="name" maxlength="80" required></label>
+            <label><span data-copy="category"></span><select name="category" required>
+              <option value="hair" data-copy="hair"></option><option value="beard" data-copy="beard"></option>
+              <option value="nutrition" data-copy="nutrition"></option><option value="other" data-copy="other"></option>
+            </select></label>
+          </div>
+          <label><span data-copy="experience"></span><textarea name="note" rows="3" maxlength="500"></textarea></label>
+          <div><button class="button solid" data-copy="addProduct"></button></div>
+        </form>
+        <div class="section-cap"><h2 data-copy="tracked"></h2></div>
+        <ul class="records" id="product-list"></ul>
+      </section>
+      <section id="progress" class="view subview" aria-labelledby="progress-title" hidden>
+        <h1 id="progress-title" data-copy="progress"></h1>
+        <p class="lede" data-copy="progressIntro"></p>
+        <article class="card trend">
+          <h2 data-copy="energyTrend"></h2>
+          <p id="trend-empty" data-copy="noTrend"></p>
+          <ol id="trend-list" class="chart"></ol>
+        </article>
+      </section>
+      <section id="privacy" class="view subview" aria-labelledby="privacy-title" hidden>
+        <h1 id="privacy-title" data-copy="privacy"></h1>
+        <p class="lede" data-copy="privacyIntro"></p>
+        <article class="card data-card">
+          <h2 data-copy="yourData"></h2>
+          <p data-copy="dataIntro"></p>
+          <div class="actions">
+            <button type="button" id="export" class="button solid" data-copy="download"></button>
+            <button type="button" id="delete" class="button quiet danger" data-copy="deleteAll"></button>
+          </div>
+        </article>
+      </section>
+      <p id="status" class="status" role="status"></p>
+    </main>
+  </div>
+  <dialog id="goal-dialog" aria-labelledby="goal-title">
+    <form id="goal-form" class="form" method="dialog">
+      <h2 id="goal-title" data-copy="setGoal"></h2>
+      <label><span data-copy="goalPrompt"></span><input maxlength="100" name="goal" autofocus></label>
+      <div class="actions"><button class="button solid" data-copy="saveGoal"></button><button type="button" id="cancel-goal" class="button quiet" data-copy="cancel"></button></div>
+    </form>
+  </dialog>
+</body>
+</html>
+
